@@ -1,0 +1,12 @@
+.venv/
+target/
+logs/
+dev.duckdb*
+data/raw/
+data/processed/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+submission/
+.DS_Store
+.user.yml

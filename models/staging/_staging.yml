@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: stg_invoice_lines
+    description: "Typed invoice lines with quality flags. Sheet overlap and exact repeat lines removed."
+    columns:
+      - name: invoice_id
+        data_tests: [not_null]
+      - name: invoice_ts
+        data_tests: [not_null]
+      - name: unit_price_gbp
+        data_tests: [not_null]

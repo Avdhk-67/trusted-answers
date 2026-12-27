@@ -1,0 +1,1 @@
+with c as (select "Customer ID" as cid, count(distinct "Invoice") as n from raw.invoice_lines where "InvoiceDate" >= '2011-06-01' and "InvoiceDate" < '2011-07-01' and "Customer ID" is not null group by 1) select sum(case when n > 1 then 1 else 0 end) * 1.0 / count(*) as answer from c

@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: retail
+    description: >
+      Raw invoice lines of a UK online gift-ware retailer, Dec 2009 to Dec 2011.
+      Public data: Chen, D. (2012), Online Retail II, UCI Machine Learning Repository,
+      https://doi.org/10.24432/C5CG6D, licence CC BY 4.0. Loaded as-is by scripts/load_raw.py.
+    schema: raw
+    tables:
+      - name: invoice_lines

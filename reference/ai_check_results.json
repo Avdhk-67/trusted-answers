@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q1",
+  "question": "What is our total revenue (Dec 2009 to Dec 2011)?",
+  "truth": 18926266.18,
+  "ai_draft": 19287250.567997623,
+  "trusted": 18926266.179999966,
+  "draft_error_pct": 1.91,
+  "trusted_error_pct": -0.0
+ },
+ {
+  "id": "q2",
+  "question": "What was revenue in December 2010?",
+  "truth": 758024.37,
+  "ai_draft": 1126445.4699999166,
+  "trusted": 758024.3699999999,
+  "draft_error_pct": 48.6,
+  "trusted_error_pct": -0.0
+ },
+ {
+  "id": "q3",
+  "question": "How many orders did we get in November 2010?",
+  "truth": 2719,
+  "ai_draft": 3669.0,
+  "trusted": 2719.0,
+  "draft_error_pct": 34.94,
+  "trusted_error_pct": 0.0
+ },
+ {
+  "id": "q4",
+  "question": "What was the average order value in November 2010?",
+  "truth": 525.76,
+  "ai_draft": 18.23565522014844,
+  "trusted": 525.7644244207455,
+  "draft_error_pct": -96.53,
+  "trusted_error_pct": 0.0008
+ },
+ {
+  "id": "q5",
+  "question": "How many customers bought in January 2011?",
+  "truth": 739,
+  "ai_draft": 783.0,
+  "trusted": 739.0,
+  "draft_error_pct": 5.95,
+  "trusted_error_pct": 0.0
+ },
+ {
+  "id": "q6",
+  "question": "What share of June 2011 customers were returning customers?",
+  "truth": 0.8909,
+  "ai_draft": 0.31588962892483347,
+  "trusted": 0.8909090909090909,
+  "draft_error_pct": -64.54,
+  "trusted_error_pct": 0.001
+ },
+ {
+  "id": "q7",
+  "question": "How many customers have we ever had?",
+  "truth": 5852,
+  "ai_draft": 5942.0,
+  "trusted": 5852.0,
+  "draft_error_pct": 1.54,
+  "trusted_error_pct": 0.0
+ }
+]

@@ -1,0 +1,39 @@
+version: 2
+models:
+  - name: fct_sales_lines
+    description: "One row per valid product invoice line. The only table revenue is calculated from. Excludes bad-debt adjustments, non-product codes (POST, DOT, M, BANK CHARGES...) and zero or negative prices."
+    columns:
+      - name: invoice_id
+        data_tests: [not_null]
+      - name: line_type
+        description: "'sale' for normal invoices, 'return' for cancellations (invoice id starts with C)."
+        data_tests:
+          - accepted_values: {arguments: {values: ['sale', 'return']}}
+      - name: invoice_ts
+        data_tests: [not_null]
+      - name: line_total_gbp
+        data_tests: [not_null]
+  - name: dim_customers
+    description: "One row per known customer (guest checkouts have no customer id and cannot be tracked)."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: mart_revenue_monthly
+    description: "Monthly headline metrics. Read this for 'how are we doing' questions. Definitions in docs/METRICS.md."
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+      - name: gross_sales_gbp
+        description: "Sum of line totals on sale invoices, before returns."
+      - name: returns_gbp
+        description: "Sum of line totals on cancellation invoices. Negative number."
+      - name: net_revenue_gbp
+        description: "Gross sales plus returns (returns are negative). This is what 'revenue' means everywhere."
+      - name: avg_order_value_gbp
+        description: "Gross sales divided by number of sale invoices. One invoice = one order."
+      - name: returning_customer_share
+        description: "Share of that month's active customers whose first-ever purchase was in an earlier month."
+  - name: mart_country_monthly
+    description: "Month x country sales."
+  - name: mart_product_totals
+    description: "All-time totals per stock code."

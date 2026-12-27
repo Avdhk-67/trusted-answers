@@ -1,0 +1,69 @@
+{
+ "total_net_revenue": 18926266.18,
+ "total_gross_sales": 19642692.15,
+ "total_returns": -716425.97,
+ "total_orders": 39516,
+ "total_customers": 5852,
+ "months": {
+  "2010-11": {
+   "gross_sales": 1429553.47,
+   "returns": -35098.98,
+   "net_revenue": 1394454.49,
+   "orders": 2719,
+   "avg_order_value": 525.76,
+   "active_customers": 1606,
+   "new_customers": 326,
+   "returning_share": 0.797
+  },
+  "2010-12": {
+   "gross_sales": 775572.23,
+   "returns": -17547.86,
+   "net_revenue": 758024.37,
+   "orders": 1550,
+   "avg_order_value": 500.37,
+   "active_customers": 884,
+   "new_customers": 76,
+   "returning_share": 0.914
+  },
+  "2011-01": {
+   "gross_sales": 670361.99,
+   "returns": -91525.05,
+   "net_revenue": 578836.94,
+   "orders": 1081,
+   "avg_order_value": 620.13,
+   "active_customers": 739,
+   "new_customers": 72,
+   "returning_share": 0.9026
+  },
+  "2011-06": {
+   "gross_sales": 737558.98,
+   "returns": -13713.84,
+   "net_revenue": 723845.14,
+   "orders": 1525,
+   "avg_order_value": 483.65,
+   "active_customers": 990,
+   "new_customers": 108,
+   "returning_share": 0.8909
+  },
+  "2011-11": {
+   "gross_sales": 1452112.69,
+   "returns": -24991.44,
+   "net_revenue": 1427121.25,
+   "orders": 2751,
+   "avg_order_value": 527.85,
+   "active_customers": 1660,
+   "new_customers": 191,
+   "returning_share": 0.8849
+  }
+ },
+ "top_country_2011": {
+  "United Kingdom": 8018878.5,
+  "Netherlands": 275134.86,
+  "EIRE": 261167.6
+ },
+ "top_product_by_sales": {
+  "22423": 330590.32,
+  "85123A": 257724.71,
+  "85099B": 180569.34
+ }
+}

@@ -1,0 +1,6 @@
+version: 2
+seeds:
+  - name: golden_answers
+    description: >
+      Answer key computed independently in pandas (scripts/independent_truth.py), not in SQL.
+      dbt tests compare the marts against it on every build.
