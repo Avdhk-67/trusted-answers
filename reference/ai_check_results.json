@@ -4,7 +4,7 @@
   "question": "What is our total revenue (Dec 2009 to Dec 2011)?",
   "truth": 18926266.18,
   "ai_draft": 19287250.567997623,
-  "trusted": 18926266.179999966,
+  "trusted": 18926266.179999992,
   "draft_error_pct": 1.91,
   "trusted_error_pct": -0.0
  },
@@ -13,9 +13,9 @@
   "question": "What was revenue in December 2010?",
   "truth": 758024.37,
   "ai_draft": 1126445.4699999166,
-  "trusted": 758024.3699999999,
+  "trusted": 758024.3700000013,
   "draft_error_pct": 48.6,
-  "trusted_error_pct": -0.0
+  "trusted_error_pct": 0.0
  },
  {
   "id": "q3",
@@ -31,7 +31,7 @@
   "question": "What was the average order value in November 2010?",
   "truth": 525.76,
   "ai_draft": 18.23565522014844,
-  "trusted": 525.7644244207455,
+  "trusted": 525.7644244207474,
   "draft_error_pct": -96.53,
   "trusted_error_pct": 0.0008
  },

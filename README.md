@@ -39,6 +39,7 @@ raw invoice lines  ->  staging (clean, flag)  ->  marts (metrics)  ->  AI tool r
 | `docs/METRICS.md` | What "revenue", "order", "returning customer" mean |
 | `docs/DECISIONS.md` | Every cleaning rule, with how many rows and pounds it moves |
 | `ai_check/`, `scripts/ai_answer_check.py` | Seven questions: first-draft SQL vs trusted SQL vs the answer key |
+| `app.py` | The web demo described above |
 | `scripts/ask.py` | Ask in plain English; the model may only run read-only queries on `marts` (guard is tested) |
 
 ## Run it
@@ -54,6 +55,16 @@ dbt build --profiles-dir .
 python -I scripts/independent_truth.py data/processed/online_retail_ii.parquet reference/truth.json
 python scripts/ai_answer_check.py dev.duckdb reference/truth.json reference/ai_check_results.json
 ```
+
+## Web demo
+
+```bash
+pip install -r requirements-app.txt
+streamlit run app.py
+```
+
+Four tabs: the idea in plain words, the same question answered from raw data and from the trusted tables,
+a chart of raw against trusted monthly revenue, and a box to try the query guard. Run `dbt build` first.
 
 ## Data source
 
