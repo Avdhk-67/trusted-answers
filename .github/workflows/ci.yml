@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - run: ruff check scripts tests_py && pytest -q tests_py
+      - run: ruff check scripts tests_py engine app.py
       - name: Download public dataset (UCI Online Retail II, CC BY 4.0)
         run: |
           mkdir -p data/raw/uci data/processed
@@ -17,4 +17,5 @@ jobs:
       - run: python -I scripts/prepare_data.py data/raw/uci/online_retail_II.xlsx data/processed/online_retail_ii.parquet
       - run: python scripts/load_raw.py data/processed/online_retail_ii.parquet dev.duckdb
       - run: dbt build --profiles-dir .
+      - run: pytest -q tests_py
       - run: python scripts/ai_answer_check.py dev.duckdb reference/truth.json /tmp/ai.json

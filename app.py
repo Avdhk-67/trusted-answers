@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from ask import check_sql  # noqa: E402
 
+sys.path.insert(0, str(ROOT))
+from engine.pipeline import UploadError, build, from_frame, monthly_table, read_upload  # noqa: E402
+from engine.qa import answer, examples  # noqa: E402
+
 st.set_page_config(page_title="Trusted Answers", layout="wide")
 
 WHY = {
@@ -43,7 +47,7 @@ st.title("Trusted Answers")
 st.caption("Making sure an AI tool gives the right number when someone asks a business question. "
            "Data: UCI Online Retail II (real invoices of a UK online shop, 2009-2011), CC BY 4.0, https://doi.org/10.24432/C5CG6D")
 
-tab1, tab2, tab3, tab4 = st.tabs(["1. The idea", "2. Same question, two answers", "3. The data, before and after", "4. Try a query"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["1. The idea", "2. Same question, two answers", "3. The data, before and after", "4. Try a query", "5. Upload your file and ask"])
 
 with tab1:
     c = st.columns(4)
@@ -117,3 +121,83 @@ with tab4:
         except Exception as e:  # SQL error (typo etc.)
             st.warning(f"The guard allowed it, but the query failed: {e}")
     st.caption("The live model call (plain-English question to SQL) needs your own API key and was not run during development. The guard is covered by 9 unit tests.")
+
+with tab5:
+    st.markdown("Upload a sales file in the same layout as the demo data (one row per invoice line: Invoice, StockCode, Quantity, "
+                "InvoiceDate, Price, Customer ID, Country; Description is optional). It is cleaned with the rules in `docs/DECISIONS.md`, "
+                "and every answer below is calculated from **your file only**.")
+    up = st.file_uploader("Upload a .csv, .xlsx or .parquet file", type=["csv", "xlsx", "parquet"])
+    dedupe = st.checkbox("Remove identical repeated lines (a judgment call, see docs/DECISIONS.md)", value=True)
+    use_demo = st.button("Or load the full demo data (about 1 million lines, takes a few seconds)", disabled=not (ROOT / "dev.duckdb").exists())
+    key = None
+    if up is not None:
+        key = ("upload", up.name, up.size, dedupe)
+    elif use_demo or st.session_state.get("eng_key", ("",))[0] == "demo":
+        key = ("demo", dedupe)
+    if key and st.session_state.get("eng_key") != key:
+        try:
+            with st.spinner("Reading and cleaning the file..."):
+                if key[0] == "upload":
+                    frame = read_upload(up.name, up.getvalue())
+                    name = up.name
+                else:
+                    frame = from_frame(con().execute("select * from raw.invoice_lines").df())
+                    name = "demo data"
+                st.session_state.update(eng=build(frame, dedupe=dedupe), eng_key=key, eng_name=name, q="")
+        except UploadError as e:
+            st.session_state.pop("eng", None)
+            st.session_state.pop("eng_key", None)
+            st.error(str(e))
+        except Exception as e:  # unreadable or unexpected file
+            st.session_state.pop("eng", None)
+            st.session_state.pop("eng_key", None)
+            st.error(f"I could not read that file: {e}")
+    eng = st.session_state.get("eng")
+    if eng is not None:
+        r = eng.report
+        st.subheader(f"What was cleaned in {st.session_state['eng_name']}")
+        c = st.columns(4)
+        c[0].metric("Lines in the file", f"{r['rows_in']:,}")
+        c[1].metric("Valid sales lines", f"{r['valid_lines']:,}")
+        c[2].metric("Orders", f"{r['orders']:,}")
+        c[3].metric("Net revenue", f"{r['net_revenue']:,.2f}")
+        clean = pd.DataFrame([
+            ("Unreadable rows (missing invoice, date, quantity or price)", r["unreadable_rows"], "Dropped, cannot be used"),
+            ("Same lines repeated on a second sheet", r["sheet_overlap_lines"], f"Removed (worth {r['sheet_overlap_value']:,.2f} if counted twice)"),
+            ("Identical repeated lines on the same sheet", r["repeat_lines"], "Removed" if r["repeats_removed"] else "Kept (you turned removal off)"),
+            ("Bad-debt adjustments (invoice starts with A)", r["adjustment_lines"], "Excluded from sales"),
+            ("Postage, fee and other non-product codes", r["non_product_lines"], "Excluded from sales"),
+            ("Zero or negative price", r["zero_price_lines"], "Excluded from sales"),
+            ("Return lines (invoice starts with C)", r["return_lines"], "Kept, reported separately as returns"),
+        ], columns=["What was found", "Lines", "What was done"])
+        st.dataframe(clean, hide_index=True, use_container_width=True)
+        if r["guest_revenue_share"] > 0:
+            st.caption(f"Guest checkouts (no customer id) make up {r['guest_revenue_share']:.1%} of sales. They count in revenue and orders, not in customer numbers.")
+        st.caption(f"The file covers {eng.first_ts:%d %B %Y} to {eng.last_ts:%d %B %Y}.")
+        if r["partial_first_month"] or r["partial_last_month"]:
+            st.warning("The first or last month is only partly covered. Do not compare it with a full month.")
+        with st.expander("Monthly numbers from this file"):
+            mt = monthly_table(eng)
+            st.dataframe(mt, hide_index=True, use_container_width=True)
+            st.download_button("Download this table (CSV)", mt.to_csv(index=False), "monthly_numbers.csv", "text/csv")
+
+        st.subheader("Ask a question about this file")
+        ex = examples(eng)
+        cols = st.columns(len(ex))
+        for col, e in zip(cols, ex):
+            col.button(e, on_click=lambda e=e: st.session_state.update(q=e), use_container_width=True)
+        question = st.text_input("Your question", key="q", placeholder="e.g. What was the revenue in March 2011?")
+        if question:
+            a = answer(eng, question)
+            (st.success if a.ok else st.warning)(a.text)
+            if a.table is not None:
+                st.dataframe(a.table, hide_index=True, use_container_width=True)
+            for n in a.notes:
+                st.caption(n)
+            if a.sql:
+                with st.expander("How this was calculated"):
+                    if a.definition:
+                        st.markdown(f"**Definition:** {a.definition}")
+                    st.code(a.sql, language="sql")
+        st.caption("Questions are matched to a fixed set of metrics (revenue, gross sales, returns, orders, units, average order value, return rate, "
+                   "customers, top countries/products/customers, best or worst month). Anything else is refused, never guessed. No AI model is used here.")

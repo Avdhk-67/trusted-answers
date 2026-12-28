@@ -16,3 +16,8 @@
   paper-craft kits on 9 Dec 2011. Net revenue is unaffected, but January 2011 shows a 13.7% return rate and
   December 2011 a 28.3% one. Both were left in on purpose and are documented, not hidden.
 - **December 2011 is a partial month** (the data ends on 9 Dec 2011), so never compare it with a full month.
+- **Upload tool (tab 5):** it only accepts the retail invoice-line layout; other layouts are rejected with the list of missing
+  columns, not guessed. The cleaning rules are fixed and tuned to this layout. The question reader matches a fixed set of
+  metrics and phrasings, so an unusual wording can be refused even when the number exists. It cannot split new or returning
+  customers by country, and currency is whatever the file uses. The .xlsx path was tested on the small sample and the .csv and
+  .parquet paths in unit tests; the full 45 MB Excel file was not uploaded through the page (use `dbt` or the demo-data button for it).

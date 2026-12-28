@@ -15,7 +15,7 @@ test it against an independent answer key, and let the AI read only the trusted 
 | Removed as duplicates | 34,335 lines (22,523 from a repeated sheet, 11,812 identical repeats) |
 | Questions answered by first-draft AI-style SQL on raw data | **7 of 7 wrong** (errors from +1.5% to -96.5%) |
 | Same 7 questions on the trusted tables | **7 of 7 correct** (within 0.001%) |
-| Checks | 17 dbt data tests, plus 9 unit tests on the query guard; all pass |
+| Checks | 17 dbt data tests and 19 unit tests (query guard, upload cleaning, question reader, and a check that the upload pipeline reproduces the dbt answer key); all pass |
 
 Headline example: revenue for December 2010 comes out **48.6% too high** from the raw file, because the Excel file
 repeats 1 to 9 December 2010 on two sheets. Full table: [docs/AI_CHECK.md](docs/AI_CHECK.md).
@@ -40,6 +40,7 @@ raw invoice lines  ->  staging (clean, flag)  ->  marts (metrics)  ->  AI tool r
 | `docs/DECISIONS.md` | Every cleaning rule, with how many rows and pounds it moves |
 | `ai_check/`, `scripts/ai_answer_check.py` | Seven questions: first-draft SQL vs trusted SQL vs the answer key |
 | `app.py` | The web demo described above |
+| `engine/` | Upload cleaning (`pipeline.py`) and the question reader (`qa.py`) behind tab 5 |
 | `scripts/ask.py` | Ask in plain English; the model may only run read-only queries on `marts` (guard is tested) |
 
 ## Run it
@@ -55,6 +56,19 @@ dbt build --profiles-dir .
 python -I scripts/independent_truth.py data/processed/online_retail_ii.parquet reference/truth.json
 python scripts/ai_answer_check.py dev.duckdb reference/truth.json reference/ai_check_results.json
 ```
+
+## Upload your own file and ask questions
+
+Tab 5 of the web demo takes a sales file in the same layout as the public data (`Invoice` or `InvoiceNo`, `StockCode`,
+`Quantity`, `InvoiceDate`, `Price` or `UnitPrice`, `Customer ID` or `CustomerID`, `Country`; `Description` optional) as
+.csv, .xlsx or .parquet. It cleans the file with the same rules as the dbt project (`engine/pipeline.py`), shows what
+was removed, and answers questions **from that file only** (`engine/qa.py`). No AI model is involved: a question is matched to a
+metric, a period and an optional country, calculated with SQL, and shown with its definition and SQL. Examples:
+
+- "What was the revenue in March 2011?", "average order value in 2010", "returning customer share in June 2011"
+- "How many orders came from Germany in 2011?", "Top 5 products by units", "Which month had the lowest revenue?"
+
+Anything it cannot calculate exactly (why-questions, comparisons, forecasts) is refused. A sample file is in `sample_data/`.
 
 ## Web demo
 
