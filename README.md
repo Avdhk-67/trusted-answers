@@ -60,9 +60,14 @@ python scripts/ai_answer_check.py dev.duckdb reference/truth.json reference/ai_c
 Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository.
 https://doi.org/10.24432/C5CG6D. Licence: CC BY 4.0. The data is not stored in this repo; the commands above download it.
 
+## How this was built
+
+I built this project with Claude (Anthropic) as my AI assistant, which helped write the code, SQL and documentation.
+Every number in this repo is produced by the code here and can be reproduced with the commands above.
+
 ## Honest limits
 
-- The "first-draft" queries in `ai_check/` were written by me, an AI, knowing where the traps are. They illustrate the
+- I wrote the "first-draft" queries in `ai_check/` with Claude, knowing where the traps are. They illustrate the
   method; they are not a measurement of any particular AI tool.
 - One real dataset, one retailer. Runs on DuckDB (local), not tested on Snowflake or BigQuery.
 - The live model call in `scripts/ask.py` needs your own API key and was not exercised in testing; its safety guard is.

@@ -7,7 +7,7 @@
 - **Repeat lines:** decision 2 is a judgment call. Turning it off raises gross sales; see DECISIONS.md.
 - **Single retailer, 2009-2011:** one real dataset. It shows the method, not a general benchmark.
 - **Runs on DuckDB** (a local database). It has not been run on Snowflake or BigQuery.
-- **The AI first drafts** in `ai_check/` were written by me (Claude) to show common mistakes. They are not a
+- **The AI first drafts** in `ai_check/` were written by me, with Claude's help, to show common mistakes. They are not a
   measurement of how often a particular AI tool is wrong.
 - **`scripts/ask.py`:** the safety guard is unit-tested; the live model call needs your own API key and was not
   run during development.

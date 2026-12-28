@@ -14,5 +14,5 @@ when it has no definitions; (2) the trusted query on the `marts` tables; (3) the
 | What share of June 2011 customers were returning customers? | 0.8909 | 0.3159 | -64.5% | 0.8909 (+0.001%) | Misread 'returning' as 'ordered more than once this month' instead of 'first purchase was earlier'. |
 | How many customers have we ever had? | 5,852.00 | 5,942.00 | +1.5% | 5,852.00 (+0.000%) | Counted 90 customers who only ever had cancellations or invalid lines. |
 
-**Fairness note:** I wrote the drafts myself, knowing where the traps were. This illustrates the method; it does not
+**Fairness note:** I wrote the drafts with Claude, my AI assistant, knowing where the traps were. This illustrates the method; it does not
 measure any specific AI tool. The value is that every wrong draft can be explained and the trusted table fixes it once.

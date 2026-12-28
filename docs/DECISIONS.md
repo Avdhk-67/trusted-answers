@@ -1,6 +1,6 @@
 # Cleaning decisions, and what each one changes
 
-Every rule below is a choice a person made. Each can be argued with, so each one is written down with its size.
+Every rule below is a choice I made. Each can be argued with, so each one is written down with its size.
 
 | # | Decision | Rows affected | Why |
 |---|---|---|---|
